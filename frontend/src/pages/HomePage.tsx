@@ -1,4 +1,4 @@
-function App() {
+function HomePage() {
   return (
     <main>
       <h1>누리고</h1>
@@ -6,4 +6,4 @@ function App() {
   );
 }
 
-export default App;
+export default HomePage;
