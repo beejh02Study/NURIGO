@@ -7,6 +7,12 @@ spring:
     username: ${POSTGRES_USER}
     password: ${POSTGRES_PASSWORD}
 
+  data:
+    redis:
+      host: 127.0.0.1
+      port: ${REDIS_PORT}
+      password: ${REDIS_PASSWORD}
+
 logging:
   level:
     com.nurigo: DEBUG
