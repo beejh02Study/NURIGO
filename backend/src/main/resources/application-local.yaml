@@ -13,6 +13,11 @@ spring:
       port: ${REDIS_PORT}
       password: ${REDIS_PASSWORD}
 
+management:
+  endpoint:
+    health:
+      show-components: always
+
 logging:
   level:
     com.nurigo: DEBUG
