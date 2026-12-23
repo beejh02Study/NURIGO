@@ -1,0 +1,26 @@
+server:
+  address: 127.0.0.1
+
+spring:
+  config:
+    import: "file:../.env[.properties]"
+
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:${POSTGRES_PORT}/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: ${REDIS_PORT}
+      password: ${REDIS_PASSWORD}
+
+management:
+  endpoint:
+    health:
+      show-components: always
+
+logging:
+  level:
+    com.nurigo: DEBUG

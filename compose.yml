@@ -1,0 +1,44 @@
+name: nurigo-ref
+
+services:
+  postgres:
+    image: postgis/postgis:17-3.7
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?required}
+      POSTGRES_USER: ${POSTGRES_USER:?required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:?required}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"',
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+
+  redis:
+    image: redis:8.12-alpine
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?required}
+    command:
+      [
+        "sh",
+        "-c",
+        'exec redis-server --requirepass "$$REDISCLI_AUTH" --save "" --appendonly no',
+      ]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:?required}:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -qx PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
